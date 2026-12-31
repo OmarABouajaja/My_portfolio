@@ -3,6 +3,7 @@ import { UploadCloud, Image as ImageIcon, X, Loader2, Link as LinkIcon } from "l
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { hasSupabase } from "@/integrations/supabase/safeFetch";
+import { isSafeImageUrl } from "@/lib/safeUrl";
 
 interface ImageUploaderProps {
   bucket?: string;
@@ -54,8 +55,8 @@ export const ImageUploader = ({
 
     setIsTransmitting(true);
     try {
-      const rawExt = file.name.split(".").pop();
-      const fileExt = rawExt && rawExt !== file.name ? rawExt : "bin";
+      const rawExt = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const fileExt = rawExt && rawExt.length <= 5 ? rawExt : "bin";
       const cryptoName = `${folder}/${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
 
       const { error: storageError } = await supabase.storage
@@ -79,10 +80,8 @@ export const ImageUploader = ({
     const trimmed = urlInput.trim();
     if (!trimmed) return;
     
-    try {
-      new URL(trimmed);
-    } catch {
-      toast.error("Invalid URL format.");
+    if (!isSafeImageUrl(trimmed)) {
+      toast.error("Invalid URL. Only http(s) URLs or relative paths are allowed.");
       return;
     }
 

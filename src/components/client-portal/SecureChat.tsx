@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { MessageSquare, Paperclip, Send, ShieldCheck, User, Wifi } from "lucide-react";
+import { Lock, MessageSquare, Paperclip, Send, ShieldCheck, User, Wifi } from "lucide-react";
 import { useClientChat } from "@/hooks/useClientChat";
 import { toast } from "sonner";
 

@@ -100,7 +100,11 @@ export const AdminCommandPalette = ({ setActiveTab }: Props) => {
   };
 
   const handleDownloadApk = () => {
-    window.open("https://github.com/Omar-ABouajaja/My_portfolio/releases/latest/download/app-debug.apk", "_blank");
+    window.open(
+      "https://github.com/Omar-ABouajaja/My_portfolio/releases/latest/download/app-debug.apk",
+      "_blank",
+      "noopener,noreferrer"
+    );
     setOpen(false);
   };
 

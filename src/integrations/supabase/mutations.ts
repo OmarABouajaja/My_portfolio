@@ -18,8 +18,8 @@ export async function dbInsert<T extends Record<string, unknown>>(
 ): Promise<Result<T>> {
   if (isOffline()) return { data: mockRow<T>(row), error: null };
   try {
-    const { data, error } = await supabase.from(table).insert(row as any).select().single();
-    return error ? { data: null, error: error.message } : { data: data as T, error: null };
+    const { data, error } = await supabase.from(table as any).insert(row as any).select().single();
+    return error ? { data: null, error: error.message } : { data: data as unknown as T, error: null };
   } catch (e: any) {
     return { data: null, error: e.message || "Insert failed" };
   }
@@ -31,10 +31,10 @@ export async function dbUpdate<T extends Record<string, unknown>>(
   if (isOffline()) return { data: { id, updated_at: now(), ...updates } as unknown as T, error: null };
   try {
     const { data, error } = await supabase
-      .from(table)
+      .from(table as any)
       .update({ ...updates, updated_at: now() } as any)
       .eq("id", id).select().single();
-    return error ? { data: null, error: error.message } : { data: data as T, error: null };
+    return error ? { data: null, error: error.message } : { data: data as unknown as T, error: null };
   } catch (e: any) {
     return { data: null, error: e.message || "Update failed" };
   }
@@ -43,7 +43,7 @@ export async function dbUpdate<T extends Record<string, unknown>>(
 export async function dbDelete(table: string, id: string): Promise<DeleteResult> {
   if (isOffline()) return { success: true, error: null };
   try {
-    const { error } = await supabase.from(table).delete().eq("id", id);
+    const { error } = await supabase.from(table as any).delete().eq("id", id);
     return error ? { success: false, error: error.message } : { success: true, error: null };
   } catch (e: any) {
     return { success: false, error: e.message || "Delete failed" };
@@ -56,10 +56,10 @@ export async function dbUpsert<T extends Record<string, unknown>>(
   if (isOffline()) return { data: { updated_at: now(), ...data } as unknown as T, error: null };
   try {
     const { data: result, error } = await supabase
-      .from(table)
+      .from(table as any)
       .upsert({ ...data, updated_at: now() } as any, { onConflict: conflictKey })
       .select().single();
-    return error ? { data: null, error: error.message } : { data: result as T, error: null };
+    return error ? { data: null, error: error.message } : { data: result as unknown as T, error: null };
   } catch (e: any) {
     return { data: null, error: e.message || "Upsert failed" };
   }
@@ -70,7 +70,7 @@ export async function dbBulkUpdate<T extends Record<string, unknown>>(
 ): Promise<DeleteResult> {
   if (isOffline()) return { success: true, error: null };
   try {
-    let q = supabase.from(table).update(updates as any);
+    let q = supabase.from(table as any).update(updates as any);
     for (const [k, v] of Object.entries(filter)) q = q.eq(k, v as any);
     const { error } = await q;
     return error ? { success: false, error: error.message } : { success: true, error: null };

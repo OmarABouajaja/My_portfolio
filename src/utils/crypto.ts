@@ -33,7 +33,7 @@ async function deriveKey(password: string, salt: Uint8Array): Promise<CryptoKey>
     },
     keyMaterial,
     { name: ENCRYPT_ALGO, length: KEY_LENGTH },
-    true,
+    false,
     ["encrypt", "decrypt"]
   );
 }

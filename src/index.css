@@ -8,7 +8,7 @@
    ========================================================= */
 
 @layer base {
-  :root {
+  :root, [data-theme="neon-cyan"] {
     /* DEFAULT THEME: NEON CYAN */
     /* Surfaces */
     --background: 222 47% 4%;
@@ -76,7 +76,7 @@
     --sidebar-ring: 187 95% 55%;
   }
 
-  [data-theme="matrix"] {
+  [data-theme="matrix"], [data-theme="matrix-green"] {
     /* THEME: MATRIX GREEN */
     --primary: 142 76% 50%;
     --primary-glow: 142 80% 60%;
@@ -84,16 +84,18 @@
     --secondary-glow: 187 100% 65%;
     --accent: 142 70% 45%;
     --border: 142 60% 25% / 0.4;
+    --card-border: 142 76% 50% / 0.18;
     --ring: 142 95% 55%;
     --gradient-cyber: linear-gradient(135deg, hsl(142 76% 50%), hsl(187 95% 55%));
     --gradient-radial: radial-gradient(circle at 50% 0%, hsl(142 76% 50% / 0.15), transparent 60%);
     --gradient-grid: linear-gradient(hsl(142 60% 25% / 0.15) 1px, transparent 1px),
                      linear-gradient(90deg, hsl(142 60% 25% / 0.15) 1px, transparent 1px);
+    --gradient-glass: linear-gradient(135deg, hsl(142 35% 8% / 0.6), hsl(142 35% 4% / 0.3));
     --glow-primary: 0 0 20px hsl(142 76% 50% / 0.2), 0 0 40px hsl(142 76% 50% / 0.08);
     --shadow-elevated: 0 16px 48px -8px hsl(142 76% 50% / 0.12);
   }
 
-  [data-theme="destructive"] {
+  [data-theme="destructive"], [data-theme="cyber-red"] {
     /* THEME: CYBER RED */
     --primary: 0 84% 60%;
     --primary-glow: 0 90% 65%;
@@ -101,11 +103,13 @@
     --secondary-glow: 38 100% 65%;
     --accent: 0 84% 50%;
     --border: 0 60% 25% / 0.4;
+    --card-border: 0 84% 60% / 0.18;
     --ring: 0 84% 60%;
     --gradient-cyber: linear-gradient(135deg, hsl(0 84% 60%), hsl(38 92% 60%));
     --gradient-radial: radial-gradient(circle at 50% 0%, hsl(0 84% 60% / 0.15), transparent 60%);
     --gradient-grid: linear-gradient(hsl(0 60% 25% / 0.15) 1px, transparent 1px),
                      linear-gradient(90deg, hsl(0 60% 25% / 0.15) 1px, transparent 1px);
+    --gradient-glass: linear-gradient(135deg, hsl(0 25% 8% / 0.6), hsl(0 25% 4% / 0.3));
     --glow-primary: 0 0 20px hsl(0 84% 60% / 0.2), 0 0 40px hsl(0 84% 60% / 0.08);
     --shadow-elevated: 0 16px 48px -8px hsl(0 84% 60% / 0.12);
   }
@@ -118,11 +122,13 @@
     --secondary-glow: 180 100% 55%;
     --accent: 195 100% 45%;
     --border: 210 60% 30% / 0.4;
+    --card-border: 210 100% 50% / 0.18;
     --ring: 210 100% 50%;
     --gradient-cyber: linear-gradient(135deg, hsl(210 100% 50%), hsl(180 100% 45%));
     --gradient-radial: radial-gradient(circle at 50% 0%, hsl(210 100% 50% / 0.15), transparent 60%);
     --gradient-grid: linear-gradient(hsl(210 60% 30% / 0.15) 1px, transparent 1px),
                      linear-gradient(90deg, hsl(210 60% 30% / 0.15) 1px, transparent 1px);
+    --gradient-glass: linear-gradient(135deg, hsl(210 30% 9% / 0.6), hsl(210 30% 5% / 0.3));
     --glow-primary: 0 0 20px hsl(210 100% 50% / 0.2), 0 0 40px hsl(210 100% 50% / 0.08);
     --shadow-elevated: 0 16px 48px -8px hsl(210 100% 50% / 0.12);
   }
@@ -134,6 +140,7 @@
     --foreground: 60 30% 96%;
     --card: 231 15% 13%;
     --card-foreground: 60 30% 96%;
+    --card-border: 326 100% 74% / 0.2;
     --muted: 231 15% 18%;
     --muted-foreground: 231 15% 60%;
     --primary: 326 100% 74%;
@@ -147,6 +154,7 @@
     --gradient-radial: radial-gradient(circle at 50% 0%, hsl(326 100% 74% / 0.15), transparent 60%);
     --gradient-grid: linear-gradient(hsl(326 60% 35% / 0.12) 1px, transparent 1px),
                      linear-gradient(90deg, hsl(326 60% 35% / 0.12) 1px, transparent 1px);
+    --gradient-glass: linear-gradient(135deg, hsl(231 20% 16% / 0.6), hsl(231 20% 12% / 0.3));
     --glow-primary: 0 0 20px hsl(326 100% 74% / 0.18), 0 0 40px hsl(326 100% 74% / 0.06);
     --shadow-elevated: 0 16px 48px -8px hsl(326 100% 74% / 0.1);
   }
@@ -158,6 +166,7 @@
     --foreground: 45 100% 92%;
     --card: 270 20% 7%;
     --card-foreground: 45 100% 92%;
+    --card-border: 315 100% 50% / 0.2;
     --muted: 270 15% 14%;
     --muted-foreground: 270 15% 55%;
     --primary: 315 100% 50%;
@@ -171,6 +180,7 @@
     --gradient-radial: radial-gradient(circle at 50% 0%, hsl(315 100% 50% / 0.18), transparent 60%);
     --gradient-grid: linear-gradient(hsl(315 60% 30% / 0.15) 1px, transparent 1px),
                      linear-gradient(90deg, hsl(315 60% 30% / 0.15) 1px, transparent 1px);
+    --gradient-glass: linear-gradient(135deg, hsl(270 25% 12% / 0.6), hsl(270 25% 8% / 0.3));
     --glow-primary: 0 0 20px hsl(315 100% 50% / 0.22), 0 0 40px hsl(315 100% 50% / 0.08);
     --shadow-elevated: 0 16px 48px -8px hsl(315 100% 50% / 0.15);
   }
@@ -180,30 +190,38 @@
 
   * { @apply border-border; }
 
-  html, body, #root { height: 100%; }
+  html {
+    min-height: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
 
   body {
     @apply bg-background text-foreground;
+    min-height: 100vh;
+    overflow-x: clip;
     font-family: var(--font-display);
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     background-image: var(--gradient-radial);
     background-attachment: fixed;
-    /* Native Web App Behaviors */
-    overscroll-behavior: none;
-    overscroll-behavior-y: none; /* Disables pull-to-refresh on mobile */
-    -webkit-tap-highlight-color: transparent; /* Removes blue tap highlight */
-    -webkit-touch-callout: none; /* Disables long-press context menu on links/images */
-    /* Safe area for notched devices (iPhone X+, etc.) */
+    -webkit-tap-highlight-color: transparent;
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
   }
 
-  /* Dynamic viewport height — use dvh where supported for mobile */
-  @supports (height: 100dvh) {
-    html, body, #root { height: 100dvh; }
+  #root {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  section[id] {
+    scroll-margin-top: 7rem;
   }
 
   /* Prevent text selection on UI elements, but allow on inputs and text */
@@ -264,6 +282,7 @@
     background: var(--gradient-cyber);
     -webkit-background-clip: text;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
     color: transparent;
   }
 
@@ -421,5 +440,123 @@
   50% { transform: translateY(-8px); opacity: 1; }
   70% { transform: translateY(3px); }
   100% { transform: translateY(0); }
+}
+
+/* ─── Glitch Text Effect ─────────────────────────────────── */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: none;
+}
+
+.glitch-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.glitch-layer-before {
+  left: 2px;
+  color: hsl(var(--primary));
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+}
+.glitch-layer-after {
+  left: -2px;
+  color: hsl(var(--secondary));
+  clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+}
+
+.glitch-text:hover .glitch-layer {
+  opacity: 0.85;
+}
+
+.glitch-text:hover .glitch-layer-before {
+  animation: glitch-top 0.3s steps(2) infinite;
+}
+.glitch-text:hover .glitch-layer-after {
+  animation: glitch-bottom 0.25s steps(2) 0.05s infinite;
+}
+
+.glitch-text.glitch-intense .glitch-layer { opacity: 0.85; }
+.glitch-text.glitch-intense .glitch-layer-before { animation: glitch-top 2s steps(2) infinite; }
+.glitch-text.glitch-intense .glitch-layer-after  { animation: glitch-bottom 2.2s steps(2) 0.1s infinite; }
+
+@keyframes glitch-top {
+  0%   { clip-path: polygon(0 0,100% 0,100% 28%,0 28%); transform: translate(-2px, -1px); opacity: 0.8; }
+  25%  { clip-path: polygon(0 8%,100% 8%,100% 40%,0 40%); transform: translate(2px, 0); opacity: 0.6; }
+  50%  { clip-path: polygon(0 15%,100% 15%,100% 33%,0 33%); transform: translate(-1px, 1px); opacity: 0.9; }
+  75%  { clip-path: polygon(0 5%,100% 5%,100% 22%,0 22%); transform: translate(1px, -1px); opacity: 0.7; }
+  100% { clip-path: polygon(0 0,100% 0,100% 30%,0 30%); transform: translate(0); opacity: 0; }
+}
+@keyframes glitch-bottom {
+  0%   { clip-path: polygon(0 65%,100% 65%,100% 100%,0 100%); transform: translate(2px, 1px); opacity: 0.8; }
+  25%  { clip-path: polygon(0 72%,100% 72%,100% 90%,0 90%); transform: translate(-2px, 0); opacity: 0.6; }
+  50%  { clip-path: polygon(0 60%,100% 60%,100% 80%,0 80%); transform: translate(1px, -1px); opacity: 0.9; }
+  75%  { clip-path: polygon(0 75%,100% 75%,100% 100%,0 100%); transform: translate(-1px, 1px); opacity: 0.7; }
+  100% { clip-path: polygon(0 68%,100% 68%,100% 100%,0 100%); transform: translate(0); opacity: 0; }
+}
+
+/* ─── Ambient Floating Orbs ──────────────────────────────── */
+@keyframes orb-drift-1 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33%       { transform: translate(40px, -30px) scale(1.05); }
+  66%       { transform: translate(-20px, 20px) scale(0.97); }
+}
+@keyframes orb-drift-2 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  40%       { transform: translate(-50px, 20px) scale(1.04); }
+  70%       { transform: translate(30px, -40px) scale(0.96); }
+}
+@keyframes orb-drift-3 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50%       { transform: translate(20px, 50px) scale(1.07); }
+}
+
+.orb-1 { animation: orb-drift-1 18s ease-in-out infinite; }
+.orb-2 { animation: orb-drift-2 22s ease-in-out infinite; }
+.orb-3 { animation: orb-drift-3 26s ease-in-out infinite; }
+
+/* ─── Scrollbar Hide Utility ─────────────────────────────── */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* ─── Section Divider ────────────────────────────────────── */
+.section-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--primary) / 0.6) 30%,
+    hsl(var(--secondary) / 0.6) 70%,
+    transparent 100%
+  );
+  position: relative;
+  overflow: visible;
+}
+.section-divider::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  box-shadow: 0 0 12px hsl(var(--primary)), 0 0 24px hsl(var(--primary) / 0.5);
 }
 

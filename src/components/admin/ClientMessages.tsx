@@ -10,12 +10,12 @@ interface ClientToken {
   token: string;
   client_name: string | null;
   created_at: string;
-  is_active: boolean;
+  active: boolean;
 }
 
 // ── Mock fallback when no Supabase ─────────────────────────────────────────
 const MOCK_CLIENTS: ClientToken[] = [
-  { id: "ct-1", token: "CLI-1234", client_name: "Demo Client", created_at: new Date().toISOString(), is_active: true },
+  { id: "ct-1", token: "CLI-1234", client_name: "Demo Client", created_at: new Date().toISOString(), active: true },
 ];
 
 // ── Typing Indicator ───────────────────────────────────────────────────────
@@ -167,8 +167,8 @@ export const ClientMessages = () => {
     try {
       const { data, error } = await supabase
         .from("client_tokens")
-        .select("id, token, client_name, created_at, is_active")
-        .eq("is_active", true)
+        .select("id, token, client_name, created_at, active")
+        .eq("active", true)
         .order("created_at", { ascending: false });
       if (!error && data) {
         setClients(data as ClientToken[]);

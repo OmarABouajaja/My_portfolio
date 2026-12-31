@@ -165,7 +165,7 @@ export const SettingsPanel = ({ setActiveTab }: { setActiveTab?: (tab: string) =
     if (!meta) return;
 
     setSaving(true);
-    const { data, error } = await dbUpsert("site_metadata", {
+    const payload: Record<string, unknown> = {
       id: "config",
       hiring_status: meta.hiring_status,
       active_projects_count: meta.active_projects_count,
@@ -179,7 +179,13 @@ export const SettingsPanel = ({ setActiveTab }: { setActiveTab?: (tab: string) =
       enable_testimonials: meta.enable_testimonials,
       enable_blog: meta.enable_blog,
       enable_contact: meta.enable_contact,
-    });
+    };
+    // Only send optional toggle columns if they exist in the loaded row
+    if ("enable_services" in meta) payload.enable_services = meta.enable_services;
+    if ("enable_equipment" in meta) payload.enable_equipment = meta.enable_equipment;
+    if ("enable_certifications" in meta) payload.enable_certifications = meta.enable_certifications;
+
+    const { error } = await dbUpsert("site_metadata", payload);
 
     if (error) {
       toast.error(`Failed to save settings: ${error}`);
@@ -539,7 +545,7 @@ export const SettingsPanel = ({ setActiveTab }: { setActiveTab?: (tab: string) =
         {/* ─── Advanced Security: Lockdown Mode ─── */}
         <div className={`mt-8 rounded-xl border p-6 transition-all duration-500 relative overflow-hidden ${lockdownActive ? 'border-destructive bg-destructive/10' : 'border-destructive/30 bg-destructive/5'}`}>
           {lockdownActive && (
-            <div className="absolute inset-0 bg-[url('/scanline.png')] opacity-10 pointer-events-none mix-blend-overlay" />
+            <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,hsl(var(--destructive)/0.12)_3px,hsl(var(--destructive)/0.12)_4px)] opacity-40 pointer-events-none mix-blend-overlay" />
           )}
           <div className="flex flex-col sm:flex-row gap-6 justify-between items-start sm:items-center relative z-10">
             <div className="space-y-2">

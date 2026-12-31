@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => ({
     VitePWA({
       registerType: "autoUpdate",
       devOptions: {
-        enabled: true, // Generate SW in dev mode so the user can test the PWA installation locally
+        enabled: false, // Don't run SW in dev mode to avoid stale caching
       },
       manifest: false, // Tell VitePWA to use the existing public/manifest.json
       workbox: {

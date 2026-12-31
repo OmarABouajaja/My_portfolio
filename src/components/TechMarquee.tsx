@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Cpu, Wifi, Code2, Database, GitBranch, Box, Cog, Layers,
@@ -6,6 +6,8 @@ import {
 } from "lucide-react";
 import { SectionHeader } from "@/components/BentoSection";
 import { safeFetchAll } from "@/integrations/supabase/safeFetch";
+import { SortControl } from "@/components/SortControl";
+import { sortItems, useSectionSort } from "@/lib/sortItems";
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   code: <Code2 className="h-3.5 w-3.5" />,
@@ -31,6 +33,7 @@ type Skill = {
   name: string;
   icon: string;
   display_order: number;
+  created_at?: string;
 };
 
 const renderIcon = (iconStr: string) => {
@@ -50,37 +53,59 @@ const COPY = {
   ar: { eyebrow: "// 04_runtime", title: "المكونات التقنية", subtitle: "الوحدات المحمّلة حاليًا في النظام." },
 };
 
-export const TechMarquee = () => {
+export const TechMarquee = ({ onStatusChange }: { onStatusChange?: (hasContent: boolean) => void }) => {
   const { i18n } = useTranslation();
   const [skills, setSkills] = useState<Skill[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [sortState, setSortMode] = useSectionSort("skills", "perso");
   const lang = (i18n.language as keyof typeof COPY) || "en";
   const c = COPY[lang] ?? COPY.en;
 
   useEffect(() => {
-    safeFetchAll<Skill>("skills", { order: "display_order", ascending: true }).then(
-      (data) => setSkills(data)
-    );
-  }, []);
+    let active = true;
+    safeFetchAll<Skill>("skills", { order: "display_order", ascending: true }).then((data) => {
+      if (!active) return;
+      setSkills(data);
+      setLoaded(true);
+      onStatusChange?.(data.length > 0);
+    });
+    return () => { active = false; };
+  }, [onStatusChange]);
 
-  if (skills.length === 0) return null;
+  const sortedSkills = useMemo(
+    () =>
+      sortItems(skills, sortState, {
+        getOrder: (s) => s.display_order ?? 0,
+        getDate: (s) => s.created_at,
+        getName: (s) => s.name,
+        locale: i18n.language,
+      }),
+    [skills, sortState, i18n.language]
+  );
 
-  // Duplicate twice for seamless loop
-  const row = [...skills, ...skills];
+  if (!loaded || skills.length === 0) return null;
+
+  // Duplicate twice for seamless loop (without mutating during render)
+  const row = [...sortedSkills, ...sortedSkills];
+  const reversedRow = [...row].reverse();
 
   return (
-    <section className="relative mx-auto max-w-6xl px-6 py-20">
-      <SectionHeader eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
+    <section className="relative mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeader eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
+        <SortControl id="skills" value={sortState} onChange={setSortMode} className="self-start sm:self-end shrink-0" />
+      </div>
 
-      <div className="mt-10 relative overflow-hidden">
+      <div className="mt-10 relative overflow-hidden group/track">
         {/* edge fade masks */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-background to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-24 bg-gradient-to-r from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-24 bg-gradient-to-l from-background to-transparent" />
 
-        <div className="flex gap-3 marquee-track">
+        <div className="flex gap-3 marquee-track hover:[animation-play-state:paused]">
           {row.map((s, i) => (
             <div
-              key={`${s.name}-${i}`}
-              className="glass-panel flex shrink-0 items-center gap-3 rounded-full px-5 py-2.5 transition hover:border-primary/60 hover:shadow-glow-primary shadow-[inset_0_0_12px_rgba(34,211,238,0.03)]"
+              key={`${s.id}-${i}`}
+              className="glass-panel flex shrink-0 items-center gap-3 rounded-full px-5 py-2.5 transition-all duration-300 group-hover/track:opacity-40 hover:!opacity-100 hover:scale-110 hover:border-primary/60 hover:shadow-glow-primary shadow-[inset_0_0_12px_hsl(var(--primary)/0.04)] cursor-default"
             >
               <div className="text-primary flex items-center justify-center">{renderIcon(s.icon)}</div>
               <span className="terminal-text text-sm uppercase tracking-wider text-foreground font-semibold">
@@ -90,11 +115,11 @@ export const TechMarquee = () => {
           ))}
         </div>
 
-        <div className="mt-3 flex gap-3 marquee-track-reverse">
-          {row.reverse().map((s, i) => (
+        <div className="mt-3 flex gap-3 marquee-track-reverse hover:[animation-play-state:paused]">
+          {reversedRow.map((s, i) => (
             <div
-              key={`r-${s.name}-${i}`}
-              className="glass-panel flex shrink-0 items-center gap-3 rounded-full px-5 py-2.5 transition hover:border-secondary/60 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] shadow-[inset_0_0_12px_rgba(168,85,247,0.03)]"
+              key={`r-${s.id}-${i}`}
+              className="glass-panel flex shrink-0 items-center gap-3 rounded-full px-5 py-2.5 transition-all duration-300 group-hover/track:opacity-40 hover:!opacity-100 hover:scale-110 hover:border-secondary/60 hover:shadow-glow-secondary shadow-[inset_0_0_12px_hsl(var(--secondary)/0.04)] cursor-default"
             >
               <div className="text-secondary flex items-center justify-center">{renderIcon(s.icon)}</div>
               <span className="terminal-text text-sm uppercase tracking-wider text-foreground font-semibold">

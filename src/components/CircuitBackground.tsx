@@ -24,13 +24,13 @@ export const CircuitBackground = () => {
       >
         <defs>
           <radialGradient id="node-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="hsl(187 95% 65%)" stopOpacity="1" />
-            <stop offset="100%" stopColor="hsl(187 95% 55%)" stopOpacity="0" />
+            <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="1" />
+            <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="trace" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="hsl(187 95% 55%)" stopOpacity="0" />
-            <stop offset="50%" stopColor="hsl(187 95% 65%)" stopOpacity="1" />
-            <stop offset="100%" stopColor="hsl(270 85% 65%)" stopOpacity="0" />
+            <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0" />
+            <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="1" />
+            <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0" />
           </linearGradient>
         </defs>
 

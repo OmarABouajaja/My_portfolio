@@ -4,9 +4,18 @@
 -- ================================================================
 
 -- ─── 1. ENUMS ───
-CREATE TYPE app_role AS ENUM ('admin', 'user');
-CREATE TYPE chat_sender AS ENUM ('client', 'omar');
-CREATE TYPE transaction_type AS ENUM ('income', 'expense');
+DO $$ BEGIN
+    CREATE TYPE app_role AS ENUM ('admin', 'user');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+DO $$ BEGIN
+    CREATE TYPE chat_sender AS ENUM ('client', 'omar');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+DO $$ BEGIN
+    CREATE TYPE transaction_type AS ENUM ('income', 'expense');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
 -- ─── 2. CORE TABLES ───
 
@@ -29,8 +38,11 @@ CREATE TABLE IF NOT EXISTS public.site_metadata (
     resume_url TEXT,
     contact_email TEXT DEFAULT 'omarbouajaja48@gmail.com',
     enable_projects BOOLEAN DEFAULT true,
+    enable_services BOOLEAN DEFAULT true,
     enable_timeline BOOLEAN DEFAULT true,
     enable_tech_stack BOOLEAN DEFAULT true,
+    enable_equipment BOOLEAN DEFAULT true,
+    enable_certifications BOOLEAN DEFAULT true,
     enable_testimonials BOOLEAN DEFAULT true,
     enable_blog BOOLEAN DEFAULT true,
     enable_contact BOOLEAN DEFAULT true,
@@ -357,7 +369,7 @@ BEGIN
     WHERE user_id = auth.uid() AND role = 'admin'
   );
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 CREATE OR REPLACE FUNCTION public.has_role(_role app_role)
 RETURNS BOOLEAN AS $$
@@ -367,18 +379,19 @@ BEGIN
     WHERE user_id = auth.uid() AND role = _role
   );
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 CREATE OR REPLACE FUNCTION public.validate_client_token(p_token TEXT)
 RETURNS TABLE(token_id UUID, client_name TEXT, client_email TEXT) AS $$
 BEGIN
+    -- Return NULL for client_email to avoid leaking PII to unauthenticated token lookups
     RETURN QUERY
-    SELECT ct.id, ct.client_name, ct.client_email
+    SELECT ct.id, ct.client_name, NULL::TEXT
     FROM public.client_tokens ct
     WHERE ct.token = p_token AND ct.active = true
     LIMIT 1;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 -- ─── 8. RLS POLICIES ───
 
@@ -410,8 +423,13 @@ CREATE POLICY "Admin full access testimonials" ON public.testimonials USING (pub
 CREATE POLICY "Public read published blog_posts" ON public.blog_posts FOR SELECT USING (published = true);
 CREATE POLICY "Admin full access blog_posts" ON public.blog_posts USING (public.is_admin());
 
--- contact_submissions (Public insert, Admin read/manage)
-CREATE POLICY "Public insert contact_submissions" ON public.contact_submissions FOR INSERT WITH CHECK (true);
+-- contact_submissions (Public insert with length guard, Admin read/manage)
+CREATE POLICY "Public insert contact_submissions" ON public.contact_submissions FOR INSERT
+  WITH CHECK (
+    char_length(name) BETWEEN 1 AND 100 AND
+    char_length(email) BETWEEN 3 AND 150 AND
+    char_length(message) BETWEEN 1 AND 2000
+  );
 CREATE POLICY "Admin full access contact_submissions" ON public.contact_submissions USING (public.is_admin());
 
 -- invoices
@@ -461,9 +479,11 @@ INSERT INTO public.social_links (platform, label, url, icon, display_order) VALU
   ('linkedin', 'Omar Abouajaja', 'https://linkedin.com/in/omar-abouajaja', 'Linkedin', 3)
 ON CONFLICT DO NOTHING;
 
-INSERT INTO public.client_tokens (token, client_name, client_email)
-VALUES ('CLI-1234', 'Demo Client', 'client@demo.local')
-ON CONFLICT (token) DO NOTHING;
+-- Demo client token intentionally commented out for production security.
+-- Generate high-entropy tokens per client from the Admin panel instead.
+-- INSERT INTO public.client_tokens (token, client_name, client_email)
+-- VALUES ('CLI-REPLACE-WITH-RANDOM', 'Demo Client', 'client@demo.local')
+-- ON CONFLICT (token) DO NOTHING;
 
 INSERT INTO public.finance_settings (id, monthly_goal, currency)
 VALUES ('default', 5000, 'USD')

@@ -54,7 +54,7 @@ export const MobileNotice = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 60, scale: 0.95 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="fixed bottom-4 left-3 right-3 z-50 rounded-2xl border border-primary/30 bg-background/95 backdrop-blur-xl p-4 shadow-2xl sm:left-4 sm:right-4"
+          className="fixed bottom-4 left-4 right-20 sm:right-auto sm:max-w-sm z-40 rounded-2xl border border-primary/30 bg-background/95 backdrop-blur-xl p-4 shadow-2xl"
         >
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 text-primary">

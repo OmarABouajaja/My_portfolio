@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { useLocalized } from "@/hooks/useLocalized";
 import { safeFetchAll } from "@/integrations/supabase/safeFetch";
 import { Award, ExternalLink, Calendar, BadgeCheck } from "lucide-react";
+import { SortControl } from "@/components/SortControl";
+import { sortItems, useSectionSort } from "@/lib/sortItems";
 
 type Certification = {
   id: string;
@@ -17,41 +19,65 @@ type Certification = {
   credential_url: string | null;
   image_url: string | null;
   display_order: number;
+  created_at?: string;
 };
 
-export const CertificationsSection = () => {
-  const { t } = useTranslation();
+export const CertificationsSection = ({ onStatusChange }: { onStatusChange?: (hasContent: boolean) => void }) => {
+  const { t, i18n } = useTranslation();
   const { pick } = useLocalized();
   const [certs, setCerts] = useState<Certification[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [sortState, setSortMode] = useSectionSort("certifications", "perso");
 
   useEffect(() => {
+    let active = true;
     safeFetchAll<Certification>("certifications", {
       order: "display_order",
       ascending: true,
-    }).then((data) => setCerts(data));
-  }, []);
+    }).then((data) => {
+      if (!active) return;
+      setCerts(data);
+      setLoaded(true);
+      onStatusChange?.(data.length > 0);
+    });
+    return () => { active = false; };
+  }, [onStatusChange]);
 
-  if (certs.length === 0) return null;
+  const sortedCerts = useMemo(
+    () =>
+      sortItems(certs, sortState, {
+        getOrder: (c) => c.display_order ?? 0,
+        getDate: (c) => c.issue_date ?? c.created_at,
+        getName: (c) => pick(c, "title"),
+        locale: i18n.language,
+      }),
+    [certs, sortState, pick, i18n.language]
+  );
+
+  if (!loaded || certs.length === 0) return null;
 
   return (
     <section
       id="certifications"
-      className="relative mx-auto max-w-6xl px-6 py-24 border-t border-border/40"
+      className="relative mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24 border-t border-border/40"
     >
-      <div className="mb-12">
-        <span className="terminal-text text-[10px] uppercase tracking-[0.2em] text-primary">
-          // 05_credentials
-        </span>
-        <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
-          {t("certificationsSection.title")}
-        </h2>
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          {t("certificationsSection.subtitle")}
-        </p>
+      <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span className="terminal-text text-[10px] uppercase tracking-[0.2em] text-primary">
+            // 05_credentials
+          </span>
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+            {t("certificationsSection.title")}
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
+            {t("certificationsSection.subtitle")}
+          </p>
+        </div>
+        <SortControl id="certifications" value={sortState} onChange={setSortMode} className="self-start sm:self-end shrink-0" />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {certs.map((cert, i) => (
+        {sortedCerts.map((cert, i) => (
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}

@@ -11,6 +11,9 @@ const THEME_NAMES: Record<Theme, string> = {
   "neon-cyan": "Neon Cyan",
   "matrix-green": "Matrix Green",
   "cyber-red": "Cyber Red",
+  "ocean-blue": "Ocean Blue",
+  "dracula": "Dracula",
+  "synthwave": "Synthwave",
 };
 
 export const ThemeSwitcher = () => {
@@ -37,7 +40,7 @@ export const ThemeSwitcher = () => {
             }`}
           >
             <div 
-              className={`w-2 h-2 rounded-full ${currentTheme === t ? "bg-primary shadow-[0_0_8px_rgba(var(--primary))]" : "bg-muted-foreground"}`} 
+              className={`w-2 h-2 rounded-full ${currentTheme === t ? "bg-primary shadow-glow-primary" : "bg-muted-foreground"}`} 
             />
             {THEME_NAMES[t]}
           </DropdownMenuItem>

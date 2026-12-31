@@ -49,7 +49,7 @@ export const ScrollProgress = ({ isOffline }: { isOffline?: boolean }) => {
     <div className="fixed left-0 right-0 top-0 z-[60] h-1.5 bg-background-elevated/40 overflow-hidden">
       <motion.div
         style={{ x: xPercent }}
-        className="h-full w-full bg-gradient-cyber shadow-[0_0_20px_#22d3ee] flex justify-end"
+        className="h-full w-full bg-gradient-cyber shadow-glow-primary flex justify-end"
       >
         <div className="h-full w-3 bg-white shadow-[0_0_12px_white] rounded-full" />
       </motion.div>

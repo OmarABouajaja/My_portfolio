@@ -94,22 +94,42 @@ export const useThemeEngine = () => {
 
   const applyThemeInternal = (theme: Theme, allThemesMap: Record<string, ThemeColors>) => {
     const root = document.documentElement;
-    const colors = allThemesMap[theme];
-    if (colors) {
-      root.style.setProperty("--primary", colors.primary);
-      root.style.setProperty("--primary-glow", colors.primaryGlow);
-      root.style.setProperty("--accent", colors.accent);
-      root.style.setProperty("--ring", colors.ring);
-      root.style.setProperty("--secondary", colors.secondary);
-      
-      root.style.setProperty("--gradient-cyber", `linear-gradient(135deg, hsl(${colors.primary}), hsl(${colors.secondary}))`);
-      root.style.setProperty("--glow-primary", `0 0 40px hsl(${colors.primary} / 0.4), 0 0 80px hsl(${colors.primary} / 0.15)`);
-      root.style.setProperty("--gradient-radial", `radial-gradient(circle at 50% 0%, hsl(${colors.primary} / 0.15), transparent 60%)`);
-      root.style.setProperty("--gradient-grid", `linear-gradient(hsl(${colors.primary} / 0.15) 1px, transparent 1px), linear-gradient(90deg, hsl(${colors.primary} / 0.15) 1px, transparent 1px)`);
-      
-      localStorage.setItem("os_theme", theme);
-      setCurrentTheme(theme);
+    root.setAttribute("data-theme", theme);
+
+    const isPreset = PRESET_THEMES[theme] !== undefined;
+    if (isPreset) {
+      // Remove inline style overrides so the comprehensive stylesheet rules for [data-theme] apply
+      root.style.removeProperty("--primary");
+      root.style.removeProperty("--primary-glow");
+      root.style.removeProperty("--accent");
+      root.style.removeProperty("--ring");
+      root.style.removeProperty("--secondary");
+      root.style.removeProperty("--gradient-cyber");
+      root.style.removeProperty("--glow-primary");
+      root.style.removeProperty("--gradient-radial");
+      root.style.removeProperty("--gradient-grid");
+      root.style.removeProperty("--border");
+      root.style.removeProperty("--card-border");
+    } else {
+      const colors = allThemesMap[theme];
+      if (colors) {
+        root.style.setProperty("--primary", colors.primary);
+        root.style.setProperty("--primary-glow", colors.primaryGlow);
+        root.style.setProperty("--accent", colors.accent);
+        root.style.setProperty("--ring", colors.ring);
+        root.style.setProperty("--secondary", colors.secondary);
+        root.style.setProperty("--card-border", `${colors.primary} / 0.18`);
+        
+        root.style.setProperty("--gradient-cyber", `linear-gradient(135deg, hsl(${colors.primary}), hsl(${colors.secondary}))`);
+        root.style.setProperty("--glow-primary", `0 0 40px hsl(${colors.primary} / 0.4), 0 0 80px hsl(${colors.primary} / 0.15)`);
+        root.style.setProperty("--gradient-radial", `radial-gradient(circle at 50% 0%, hsl(${colors.primary} / 0.15), transparent 60%)`);
+        root.style.setProperty("--gradient-grid", `linear-gradient(hsl(${colors.primary} / 0.15) 1px, transparent 1px), linear-gradient(90deg, hsl(${colors.primary} / 0.15) 1px, transparent 1px)`);
+      }
     }
+
+    localStorage.setItem("os_theme", theme);
+    setCurrentTheme(theme);
+    window.dispatchEvent(new CustomEvent("os_theme_changed", { detail: { theme } }));
   };
 
   const applyTheme = (theme: Theme) => {

@@ -3,6 +3,7 @@ import { useNotifications } from '@/hooks/useNotifications';
 import { Bell, Check, Trash2, ExternalLink, ShieldAlert, PackageCheck, Info } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { formatDistanceToNow } from 'date-fns';
+import { isSafeUrl } from '@/lib/safeUrl';
 
 const NotificationIcon = ({ type }: { type: string | null }) => {
   switch (type) {
@@ -45,7 +46,7 @@ export const NotificationBell = () => {
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-80 sm:w-96 p-0 border border-border/50 bg-background/95 backdrop-blur-2xl shadow-[0_0_40px_rgba(0,0,0,0.8)] rounded-xl overflow-hidden relative" align="end" sideOffset={12}>
-        <div className="absolute inset-0 pointer-events-none opacity-10 bg-[url('/scanline.png')] mix-blend-overlay z-0" />
+        <div className="absolute inset-0 pointer-events-none opacity-25 bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,hsl(var(--primary)/0.08)_3px,hsl(var(--primary)/0.08)_4px)] mix-blend-overlay z-0" />
         <div className="absolute inset-0 pointer-events-none opacity-5 z-0" style={{ backgroundImage: `linear-gradient(rgba(34, 211, 238, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 211, 238, 0.2) 1px, transparent 1px)`, backgroundSize: '20px 20px' }} />
         
         <div className="flex items-center justify-between px-4 py-3 border-b border-border/50 bg-background-elevated/40 relative z-10 backdrop-blur-md">
@@ -116,7 +117,7 @@ export const NotificationBell = () => {
                         <span className="text-[10px] text-muted-foreground/60 uppercase tracking-wider font-mono">
                           {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}
                         </span>
-                        {notification.link && (
+                        {notification.link && isSafeUrl(notification.link) && (
                           <a 
                             href={notification.link} 
                             target="_blank" 

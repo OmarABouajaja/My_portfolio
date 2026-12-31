@@ -3,7 +3,10 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Activity, ChevronDown, Download } from "lucide-react";
 import { CircuitBackground } from "@/components/CircuitBackground";
+import { MagneticButton } from "@/components/MagneticButton";
 import { CountUp } from "@/components/CountUp";
+import { GlitchText } from "@/components/GlitchText";
+import { LiveTerminal } from "@/components/LiveTerminal";
 import type { SiteMetadata } from "@/hooks/useSiteMetadata";
 import { SITE } from "@/config/siteConfig";
 
@@ -30,8 +33,15 @@ export const Hero = ({ meta }: Props) => {
   }, []);
 
   return (
-    <section id="hero" className="relative isolate flex min-h-[100dvh] items-center overflow-hidden pt-20 pb-16 sm:py-24">
+    <section id="hero" className="relative isolate pb-16">
       <CircuitBackground />
+
+      {/* ── Ambient floating orbs ── */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="orb-1 absolute -top-32 -left-32 h-[500px] w-[500px] rounded-full bg-primary/10 blur-[120px]" />
+        <div className="orb-2 absolute top-1/2 -right-48 h-[600px] w-[600px] rounded-full bg-secondary/5 blur-[140px]" />
+        <div className="orb-3 absolute -bottom-32 left-1/3 h-[400px] w-[400px] rounded-full bg-accent/5 blur-[100px]" />
+      </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-6 lg:grid-cols-2 lg:items-center mt-8 sm:mt-0">
         {/* Copy */}
@@ -72,7 +82,11 @@ export const Hero = ({ meta }: Props) => {
             transition={{ delay: 0.2, duration: 0.7 }}
             className="mt-2 sm:mt-3 font-display text-3xl min-[400px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight drop-shadow-lg"
           >
-            <span className="text-gradient-cyber">{t("hero.name")}</span>
+            <GlitchText
+              text={t("hero.name")}
+              intensity="medium"
+              className="text-gradient-cyber"
+            />
           </motion.h1>
 
           <motion.p
@@ -88,26 +102,24 @@ export const Hero = ({ meta }: Props) => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.55 }}
-            className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3"
+            className="mt-8 flex flex-wrap gap-3"
           >
-            <motion.a
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <MagneticButton
+              as="a"
               href="#projects"
-              className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-gradient-cyber px-5 py-3.5 sm:py-3 font-medium text-primary-foreground shadow-glow-primary transition hover:shadow-elevated touch-target"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-cyber px-5 py-3 font-medium text-primary-foreground shadow-glow-primary transition hover:shadow-elevated touch-target"
             >
               {t("hero.cta")}
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180" />
-            </motion.a>
-            <motion.a
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            </MagneticButton>
+            <MagneticButton
+              as="a"
               href="#contact"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-primary/40 bg-background-elevated/40 px-5 py-3.5 sm:py-3 font-medium text-foreground transition hover:border-primary hover:bg-primary/10 touch-target"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary/40 bg-background-elevated/40 px-5 py-3 font-medium text-foreground transition hover:border-primary hover:bg-primary/10 touch-target"
             >
               <Activity className="h-4 w-4 text-primary" />
               {t("hero.cta2")}
-            </motion.a>
+            </MagneticButton>
             <motion.a
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -115,7 +127,7 @@ export const Hero = ({ meta }: Props) => {
               download={!meta?.resume_url ? SITE.resumeFilename : undefined}
               target={meta?.resume_url ? "_blank" : undefined}
               rel="noreferrer"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-secondary/40 bg-background-elevated/40 px-5 py-3.5 sm:py-3 font-medium text-foreground transition hover:border-secondary hover:bg-secondary/10 touch-target"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-secondary/40 bg-background-elevated/40 px-5 py-3 font-medium text-foreground transition hover:border-secondary hover:bg-secondary/10 touch-target"
             >
               <Download className="h-4 w-4 text-secondary" />
               {t("hero.resume")}
@@ -127,7 +139,7 @@ export const Hero = ({ meta }: Props) => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
-              className="mt-10 grid grid-cols-3 gap-3 sm:gap-4 max-w-sm"
+              className="mt-8 grid grid-cols-3 gap-3 sm:gap-4 max-w-md"
             >
               <Stat label={t("bento.activeProjects")}>
                 <CountUp end={meta.active_projects_count} className="terminal-text text-base sm:text-lg text-primary" />
@@ -140,32 +152,45 @@ export const Hero = ({ meta }: Props) => {
               </Stat>
             </motion.div>
           )}
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.85 }}
+            className="mt-6 terminal-text text-xs text-muted-foreground"
+          >
+            <span className="text-primary">omar@portfolio</span>
+            <span> ~ </span>
+            <span className="text-primary">❯</span> status --check
+          </motion.p>
         </div>
 
-        {/* 3D Core HUD Cadre or Mobile Fallback */}
-        <div className="relative h-[280px] sm:h-[360px] w-full lg:h-[560px] group mt-6 lg:mt-0">
-          {/* Subtle ambient glow */}
-          <div className="absolute inset-0 rounded-2xl bg-primary/5 blur-3xl transition-opacity duration-700 group-hover:opacity-80 opacity-30" />
-          
-          {/* Clean Frame Container */}
-          <div className="absolute inset-0 rounded-xl border border-border/40 bg-background-elevated/30 backdrop-blur-[2px] overflow-hidden">
-            
-            {/* Subtle corner accents */}
-            <div className="absolute left-0 top-0 h-5 sm:h-6 w-5 sm:w-6 border-l border-t border-primary/30 rounded-tl-lg" />
-            <div className="absolute right-0 top-0 h-5 sm:h-6 w-5 sm:w-6 border-r border-t border-primary/30 rounded-tr-lg" />
-            <div className="absolute bottom-0 left-0 h-5 sm:h-6 w-5 sm:w-6 border-b border-l border-primary/30 rounded-bl-lg" />
-            <div className="absolute bottom-0 right-0 h-5 sm:h-6 w-5 sm:w-6 border-b border-r border-primary/30 rounded-br-lg" />
-            
-            <Suspense fallback={<CoreFallback />}>
+        {/* Right column — wireframe globe contained, terminal in front */}
+        <div className="relative mt-6 h-[320px] w-full overflow-hidden sm:h-[420px] lg:mt-0 lg:h-[520px] group">
+          <div className="absolute inset-0 rounded-2xl bg-primary/5 blur-3xl opacity-30 transition-opacity duration-700 group-hover:opacity-80" />
+
+          <div className="absolute inset-0 pointer-events-none opacity-40">
+            <Suspense fallback={null}>
               <HeroCoreWrapper isMobile={isMobile} />
             </Suspense>
+          </div>
+
+          <div className="absolute inset-0 rounded-xl border border-border/40 bg-background-elevated/30 backdrop-blur-[2px] overflow-hidden flex flex-col">
+            {/* Corner accents */}
+            <div className="absolute left-0 top-0 h-5 sm:h-6 w-5 sm:w-6 border-l border-t border-primary/30 rounded-tl-lg pointer-events-none z-10" />
+            <div className="absolute right-0 top-0 h-5 sm:h-6 w-5 sm:w-6 border-r border-t border-primary/30 rounded-tr-lg pointer-events-none z-10" />
+            <div className="absolute bottom-0 left-0 h-5 sm:h-6 w-5 sm:w-6 border-b border-l border-primary/30 rounded-bl-lg pointer-events-none z-10" />
+            <div className="absolute bottom-0 right-0 h-5 sm:h-6 w-5 sm:w-6 border-b border-r border-primary/30 rounded-br-lg pointer-events-none z-10" />
+
+            {/* Live Terminal — primary panel */}
+            <LiveTerminal />
           </div>
         </div>
       </div>
 
       <a
         href="#projects"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-primary transition p-2 touch-target flex items-center justify-center"
+        className="mx-auto mt-8 flex w-fit items-center justify-center p-2 text-muted-foreground transition hover:text-primary touch-target"
         aria-label="Scroll"
       >
         <ChevronDown className="h-6 w-6 animate-pulse-slow" />

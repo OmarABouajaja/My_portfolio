@@ -236,7 +236,7 @@ export const AuthGate = ({ children, isDemoRoute }: Props) => {
   }, []);
 
   useEffect(() => {
-    if (isDemoRoute || sessionStorage.getItem("nexus_demo_mode") === "true") {
+    if (isDemoRoute) {
       sessionStorage.setItem("nexus_demo_mode", "true");
       setSession({ user: { email: "demo@recruiter.local", id: "demo-recruiter" } });
       setIsAdmin(true);
@@ -244,9 +244,14 @@ export const AuthGate = ({ children, isDemoRoute }: Props) => {
       return;
     }
 
+    // Clear stale demo mode flag when accessing the real /admin route
+    sessionStorage.removeItem("nexus_demo_mode");
+
     if (!hasSupabase) {
-      setSession({ user: { email: "admin@mock.local" } });
-      setIsAdmin(true);
+      if (import.meta.env.DEV) {
+        setSession({ user: { email: "admin@mock.local" } });
+        setIsAdmin(true);
+      }
       setLoading(false);
       return;
     }
@@ -269,7 +274,7 @@ export const AuthGate = ({ children, isDemoRoute }: Props) => {
     });
 
     return () => subscription.unsubscribe();
-  }, []);
+  }, [isDemoRoute]);
 
   const verifyAdmin = async (uid: string) => {
     try {

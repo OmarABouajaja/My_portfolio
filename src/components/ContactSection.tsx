@@ -20,7 +20,7 @@ export const ContactSection = () => {
   const [submitting, setSubmitting] = useState(false);
   const [lastSubmitted, setLastSubmitted] = useState(0);
   const [channels, setChannels] = useState<SocialLink[]>([]);
-  const [fallbackEmail, setFallbackEmail] = useState(SITE.email);
+  const [fallbackEmail, setFallbackEmail] = useState<string>(SITE.email);
 
   useEffect(() => {
     safeFetchAll<SocialLink>("social_links", { order: "display_order", ascending: true })
@@ -72,7 +72,7 @@ export const ContactSection = () => {
           setForm({ name: "", email: "", message: "", botField: "" });
 
           // Best-effort notification — fire and forget
-          supabase.functions.invoke("notify-contact", { body: { name, email, message } }).catch(() => {});
+          supabase.functions.invoke("notify-contact", { body: { name: safeName, email: safeEmail, message: safeMessage } }).catch(() => {});
         }
       } catch {
         // falls through to mailto
@@ -80,8 +80,10 @@ export const ContactSection = () => {
     }
 
     if (!persisted) {
-      const body = `From: ${name} <${email}>%0D%0A%0D%0A${encodeURIComponent(message.slice(0, 2000))}`;
-      window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(`Message from ${name.slice(0, 100)}`)}&body=${body}`;
+      const safeName = name.slice(0, 100);
+      const safeEmail = email.slice(0, 150);
+      const body = encodeURIComponent(`From: ${safeName} <${safeEmail}>\r\n\r\n${message.slice(0, 2000)}`);
+      window.location.href = `mailto:${encodeURIComponent(fallbackEmail)}?subject=${encodeURIComponent(`Message from ${safeName}`)}&body=${body}`;
       toast.success(t("contact.fallback", "Opening mail client…"));
       setForm({ name: "", email: "", message: "", botField: "" });
       setLastSubmitted(Date.now());
@@ -99,7 +101,7 @@ export const ContactSection = () => {
     setForm(prev => ({ ...prev, [field]: e.target.value }));
 
   return (
-    <section id="contact" className="relative mx-auto max-w-6xl px-6 py-24">
+    <section id="contact" className="relative mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
       <SectionHeader eyebrow="// 05_uplink" title={t("contact.title")} subtitle={t("contact.subtitle")} />
 
       <div className="mt-12 grid gap-8 lg:grid-cols-[1.1fr_1fr]">

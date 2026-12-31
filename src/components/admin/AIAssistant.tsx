@@ -181,7 +181,7 @@ export const AIAssistant = ({ setActiveTab }: AIAssistantProps) => {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-[90] w-14 h-14 rounded-full bg-gradient-to-br from-primary to-secondary text-background flex items-center justify-center shadow-[0_0_30px_rgba(var(--primary),0.5)] hover:shadow-[0_0_50px_rgba(var(--primary),0.7)] transition-shadow"
+            className="fixed bottom-24 lg:bottom-6 right-4 lg:right-6 z-[90] w-14 h-14 rounded-full bg-gradient-to-br from-primary to-secondary text-background flex items-center justify-center shadow-[0_0_30px_rgba(var(--primary),0.5)] hover:shadow-[0_0_50px_rgba(var(--primary),0.7)] transition-shadow"
             title="Open AI Assistant"
           >
             <Bot className="w-6 h-6" />
@@ -198,7 +198,7 @@ export const AIAssistant = ({ setActiveTab }: AIAssistantProps) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.9 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed bottom-4 right-4 z-[100] w-[400px] max-w-[calc(100vw-32px)] h-[650px] max-h-[calc(100vh-100px)] rounded-2xl border border-border/50 bg-background/95 backdrop-blur-2xl shadow-[0_0_60px_rgba(0,0,0,0.6),0_0_30px_rgba(var(--primary),0.15)] flex overflow-hidden"
+            className="fixed bottom-24 lg:bottom-4 right-4 lg:right-6 z-[100] w-[400px] max-w-[calc(100vw-32px)] h-[650px] max-h-[calc(100vh-120px)] rounded-2xl border border-border/50 bg-background/95 backdrop-blur-2xl shadow-[0_0_60px_rgba(0,0,0,0.6),0_0_30px_rgba(var(--primary),0.15)] flex overflow-hidden"
           >
             {/* Grid overlay */}
             <div

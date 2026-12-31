@@ -429,7 +429,9 @@ export const CloudInfraManager = () => {
                               <div className="flex items-center gap-2 w-full md:w-auto md:justify-end">
                                 <span className="text-muted-foreground truncate max-w-[150px]" title={record.content}>{record.content}</span>
                                 {record.proxied && (
-                                  <Cloud className="w-3 h-3 text-[#f48120] shrink-0" title="Proxied" />
+                                  <span title="Proxied" className="inline-flex shrink-0">
+                                    <Cloud className="w-3 h-3 text-[#f48120]" />
+                                  </span>
                                 )}
                               </div>
                             </div>

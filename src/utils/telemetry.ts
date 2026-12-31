@@ -67,7 +67,7 @@ export function gatherClientTelemetry(): ClientTelemetry {
   let gpuRenderer = "UNKNOWN_GPU";
   try {
     const canvas = document.createElement("canvas");
-    const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+    const gl = (canvas.getContext("webgl") || canvas.getContext("experimental-webgl")) as WebGLRenderingContext | null;
     if (gl) {
       const dbgRenderInfo = gl.getExtension("WEBGL_debug_renderer_info");
       if (dbgRenderInfo) {

@@ -76,13 +76,13 @@ export const CustomCursor = () => {
     <>
       {/* ── Outer glow ring — trails slightly behind for depth ── */}
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-8 w-8 rounded-full border border-primary/50 mix-blend-screen shadow-[0_0_14px_rgba(34,211,238,0.35)]"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] h-8 w-8 rounded-full border border-primary/50 mix-blend-screen shadow-glow-primary"
         style={{ x: ringX, y: ringY }}
         animate={{
           scale: isClicking ? 0.75 : isHovering ? 1.55 : 1,
           backgroundColor: isHovering
-            ? "rgba(34,211,238,0.18)"
-            : "rgba(34,211,238,0.06)",
+            ? "hsl(var(--primary) / 0.18)"
+            : "hsl(var(--primary) / 0.06)",
         }}
         transition={{ type: "spring", stiffness: 400, damping: 28 }}
       />
@@ -94,7 +94,7 @@ export const CustomCursor = () => {
           inside the 32px ring element.
       */}
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[10000] h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_8px_hsl(187_95%_55%)]"
+        className="pointer-events-none fixed left-0 top-0 z-[10000] h-1.5 w-1.5 rounded-full bg-primary shadow-glow-primary"
         style={{
           x: cursorX,
           y: cursorY,

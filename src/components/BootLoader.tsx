@@ -230,22 +230,22 @@ export const BootLoader = ({ state, onEngage, onDone }: Props) => {
   }, [lines, state.status]);
 
   const engage = useCallback(() => {
-    if (!readyToEngage || dissolving || botBlocked) return;
+    if (dissolving) return;
     setDissolving(true);
+    setProgress(100);
     onEngage?.();
-    setTimeout(onDone, 850);
-  }, [readyToEngage, dissolving, botBlocked, onEngage, onDone]);
+    setTimeout(onDone, 500);
+  }, [dissolving, onEngage, onDone]);
 
   useEffect(() => {
-    if (!readyToEngage) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter" || e.key === " ") engage();
+      if (e.key === "Enter" || e.key === " " || e.key === "Escape") engage();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
     };
-  }, [readyToEngage, engage]);
+  }, [engage]);
 
   return (
     <AnimatePresence>

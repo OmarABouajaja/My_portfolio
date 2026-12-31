@@ -61,7 +61,7 @@ export const LanguageSwitcher = () => {
                 {FlagIcon ? <FlagIcon /> : l.flag}
               </span>
               <span className="ml-3 flex-1">{l.label}</span>
-              {current === l.code && <Check className="h-3.5 w-3.5 text-primary drop-shadow-[0_0_5px_rgba(34,211,238,0.8)]" />}
+              {current === l.code && <Check className="h-3.5 w-3.5 text-primary drop-shadow-[0_0_5px_hsl(var(--primary)/0.8)]" />}
             </DropdownMenuItem>
           );
         })}

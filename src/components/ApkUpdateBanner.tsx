@@ -3,6 +3,7 @@ import { Capacitor } from "@capacitor/core";
 import { useNotifications } from "@/hooks/useNotifications";
 import { Download, X, PackageCheck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { openSafeExternal } from "@/lib/safeUrl";
 
 export const ApkUpdateBanner = () => {
   const { notifications, markAsRead } = useNotifications();
@@ -36,11 +37,9 @@ export const ApkUpdateBanner = () => {
   }, [notifications]);
 
   const handleUpdate = () => {
-    if (updateInfo?.link) {
-      window.open(updateInfo.link, "_blank");
-    } else {
-      // Fallback if no link provided
-      window.open("https://github.com/Omar-ABouajaja/My_portfolio/releases", "_blank");
+    const target = updateInfo?.link || "https://github.com/Omar-ABouajaja/My_portfolio/releases";
+    if (!openSafeExternal(target)) {
+      openSafeExternal("https://github.com/Omar-ABouajaja/My_portfolio/releases");
     }
     
     // Mark as read so we don't bother them again for this update

@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Award, Cpu, Rocket, Star, GraduationCap, Briefcase, Code2, Globe, Zap, Target, BookOpen, Trophy, Lightbulb, Heart, Flag, Wrench } from "lucide-react";
 import { safeFetchAll } from "@/integrations/supabase/safeFetch";
 import { useLocalized } from "@/hooks/useLocalized";
 import { SectionHeader } from "@/components/BentoSection";
+import { SortControl } from "@/components/SortControl";
+import { sortItems, useSectionSort } from "@/lib/sortItems";
 
 type Event = {
   id: string;
@@ -14,6 +16,7 @@ type Event = {
   icon: string;
   highlight: boolean;
   display_order: number;
+  created_at?: string;
 };
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -43,22 +46,45 @@ const renderIcon = (iconStr: string) => {
   return ICONS[iconStr] ?? <Rocket className="h-4 w-4" />;
 };
 
-export const Timeline = () => {
-  const { t } = useTranslation();
+export const Timeline = ({ onStatusChange }: { onStatusChange?: (hasContent: boolean) => void }) => {
+  const { t, i18n } = useTranslation();
   const { pick } = useLocalized();
   const [events, setEvents] = useState<Event[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [sortState, setSortMode] = useSectionSort("timeline", "perso");
 
   useEffect(() => {
-    safeFetchAll<Event>("timeline_events", { order: "display_order", ascending: true }).then(
-      (data) => setEvents(data)
-    );
-  }, []);
+    let active = true;
+    safeFetchAll<Event>("timeline_events", { order: "display_order", ascending: true }).then((data) => {
+      if (!active) return;
+      setEvents(data);
+      setLoaded(true);
+      onStatusChange?.(data.length > 0);
+    });
+    return () => { active = false; };
+  }, [onStatusChange]);
+
+  const sortedEvents = useMemo(
+    () =>
+      sortItems(events, sortState, {
+        getOrder: (e) => e.display_order ?? 0,
+        getDate: (e) => e.year,
+        getName: (e) => pick(e, "title"),
+        locale: i18n.language,
+      }),
+    [events, sortState, pick, i18n.language]
+  );
+
+  if (!loaded || events.length === 0) return null;
 
   return (
-    <section id="timeline" className="relative mx-auto max-w-6xl px-6 py-24">
-      <SectionHeader eyebrow="// 03_boot_log" title={t("timeline.title")} subtitle={t("timeline.subtitle")} />
+    <section id="timeline" className="relative mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24 overflow-hidden">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeader eyebrow="// 03_boot_log" title={t("timeline.title")} subtitle={t("timeline.subtitle")} />
+        <SortControl id="timeline" value={sortState} onChange={setSortMode} className="self-start sm:self-end shrink-0" />
+      </div>
 
-      <div className="relative mt-14 ms-4 sm:ms-12">
+      <div className="relative mt-10 sm:mt-14 ms-2 sm:ms-12">
         {/* Vertical circuit trace */}
         <div className="absolute start-3 top-0 bottom-0 w-[2px] overflow-hidden bg-gradient-to-b from-primary/0 via-primary/30 to-secondary/30">
           <motion.div
@@ -76,7 +102,7 @@ export const Timeline = () => {
         <div className="absolute start-[10px] top-0 bottom-0 w-1.5 bg-primary/10 blur-sm" />
 
         <ul className="space-y-10">
-          {events.map((e, idx) => (
+          {sortedEvents.map((e, idx) => (
             <motion.li
               key={e.id}
               initial={{ opacity: 0, x: -20 }}
